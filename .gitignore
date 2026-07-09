@@ -1,0 +1,12 @@
+
+src/config.py
+__pycache__/
+*.pyc
+data/faiss_index/
+data/*.json
+
+src/config.py
+__pycache__/
+*.pyc
+data/faiss_index/
+data/*.json
