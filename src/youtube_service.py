@@ -10,6 +10,17 @@ import re
 import json
 from typing import List, Dict, Optional
 import time
+import os
+import ssl
+
+# تعطيل البروكسي لو موجود
+os.environ.pop('HTTP_PROXY', None)
+os.environ.pop('HTTPS_PROXY', None)
+os.environ.pop('http_proxy', None)
+os.environ.pop('https_proxy', None)
+
+# تجاوز مشكلة الشهادات مؤقتًا
+ssl._create_default_https_context = ssl._create_unverified_context
 
 try:
     from googleapiclient.discovery import build

@@ -1,0 +1,502 @@
+{
+    "Lec.1 introduction to self driving cars (1).pdf": {
+        "file_name": "Lec.1 introduction to self driving cars (1).pdf",
+        "document_id": "Lec.1 introduction to self driving cars (1).pdf_d9ca0389d9c1",
+        "keywords": [
+            "Self-driving cars",
+            "Autonomous vehicles",
+            "Artificial intelligence",
+            "SAE levels of automation",
+            "Autonomous vehicle technology",
+            "Sensor technology",
+            "Machine learning",
+            "Computer vision",
+            "Cybersecurity",
+            "Public trust",
+            "Safety concerns",
+            "Regulatory framework",
+            "Industry applications",
+            "Ride-sharing",
+            "Freight and logistics",
+            "Public transit"
+        ],
+        "hierarchy": [
+            {
+                "main_topic_name": "Introduction to Self-Driving Cars",
+                "sub_topics": [
+                    {
+                        "name": "Definition of Self-Driving Cars",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Self-driving cars",
+                            "Autonomous vehicles",
+                            "Artificial intelligence"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "History of Self-Driving Cars",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "SAE levels of automation",
+                            "Autonomous vehicle technology"
+                        ],
+                        "equations": []
+                    }
+                ]
+            },
+            {
+                "main_topic_name": "SAE Levels of Automation",
+                "sub_topics": [
+                    {
+                        "name": "Level 0: No Automation",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Human control required",
+                            "No automation"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 1: Driver Assistance",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Adaptive cruise control",
+                            "Driver assistance systems"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 2: Partial Automation",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Advanced driver assistance systems",
+                            "Partial automation"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 3: Conditional Automation",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Conditional automation",
+                            "Environmental detection"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 4: High Automation",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "High automation",
+                            "Geofenced areas"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 5: Full Automation",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Full automation",
+                            "No human input required"
+                        ],
+                        "equations": []
+                    }
+                ]
+            },
+            {
+                "main_topic_name": "Challenges in Self-Driving Technology",
+                "sub_topics": [
+                    {
+                        "name": "Safety and Reliability",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Unpredictable scenarios",
+                            "Safety concerns"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Legal Issues",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Accident liability",
+                            "Regulatory framework"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Public Trust",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Public perception",
+                            "Trust in autonomous vehicles"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Cybersecurity",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Hacking",
+                            "Data breaches"
+                        ],
+                        "equations": []
+                    }
+                ]
+            },
+            {
+                "main_topic_name": "Industry Applications of Self-Driving Cars",
+                "sub_topics": [
+                    {
+                        "name": "Ride-Sharing and Taxis",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Autonomous taxis",
+                            "Ride-sharing services"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Freight and Logistics",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Autonomous trucks",
+                            "Supply chain management"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Public Transit",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Autonomous buses",
+                            "Public transportation"
+                        ],
+                        "equations": []
+                    }
+                ]
+            },
+            {
+                "main_topic_name": "How Self-Driving Cars Work",
+                "sub_topics": [
+                    {
+                        "name": "Perception",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Sensors",
+                            "Data collection"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Localization",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "GPS",
+                            "Mapping"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Decision-Making",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Artificial intelligence",
+                            "Real-time decision-making"
+                        ],
+                        "equations": []
+                    }
+                ]
+            },
+            {
+                "main_topic_name": "Ethical and Social Considerations",
+                "sub_topics": [
+                    {
+                        "name": "Safety vs. Decision-Making",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Passenger safety",
+                            "Pedestrian safety"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Job Displacement",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Job displacement",
+                            "Automation"
+                        ],
+                        "equations": []
+                    }
+                ]
+            }
+        ],
+        "overall_difficulty": "hard",
+        "topics_performance": {
+            "Introduction to Self-Driving Cars": {
+                "sub_topics": [
+                    {
+                        "name": "Definition of Self-Driving Cars",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Self-driving cars",
+                            "Autonomous vehicles",
+                            "Artificial intelligence"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "History of Self-Driving Cars",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "SAE levels of automation",
+                            "Autonomous vehicle technology"
+                        ],
+                        "equations": []
+                    }
+                ],
+                "correct": 0,
+                "total": 0,
+                "status": "Not started yet ⚪"
+            },
+            "SAE Levels of Automation": {
+                "sub_topics": [
+                    {
+                        "name": "Level 0: No Automation",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Human control required",
+                            "No automation"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 1: Driver Assistance",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Adaptive cruise control",
+                            "Driver assistance systems"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 2: Partial Automation",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Advanced driver assistance systems",
+                            "Partial automation"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 3: Conditional Automation",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Conditional automation",
+                            "Environmental detection"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 4: High Automation",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "High automation",
+                            "Geofenced areas"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Level 5: Full Automation",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Full automation",
+                            "No human input required"
+                        ],
+                        "equations": []
+                    }
+                ],
+                "correct": 1,
+                "total": 2,
+                "status": "🟡 Average (Needs Review)"
+            },
+            "Challenges in Self-Driving Technology": {
+                "sub_topics": [
+                    {
+                        "name": "Safety and Reliability",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Unpredictable scenarios",
+                            "Safety concerns"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Legal Issues",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Accident liability",
+                            "Regulatory framework"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Public Trust",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Public perception",
+                            "Trust in autonomous vehicles"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Cybersecurity",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Hacking",
+                            "Data breaches"
+                        ],
+                        "equations": []
+                    }
+                ],
+                "correct": 0,
+                "total": 1,
+                "status": "🔴 Weak (Target for Intensive Study)"
+            },
+            "Industry Applications of Self-Driving Cars": {
+                "sub_topics": [
+                    {
+                        "name": "Ride-Sharing and Taxis",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Autonomous taxis",
+                            "Ride-sharing services"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Freight and Logistics",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Autonomous trucks",
+                            "Supply chain management"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Public Transit",
+                        "difficulty": "easy",
+                        "definitions": [
+                            "Autonomous buses",
+                            "Public transportation"
+                        ],
+                        "equations": []
+                    }
+                ],
+                "correct": 0,
+                "total": 0,
+                "status": "Not started yet ⚪"
+            },
+            "How Self-Driving Cars Work": {
+                "sub_topics": [
+                    {
+                        "name": "Perception",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Sensors",
+                            "Data collection"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Localization",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "GPS",
+                            "Mapping"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Decision-Making",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Artificial intelligence",
+                            "Real-time decision-making"
+                        ],
+                        "equations": []
+                    }
+                ],
+                "correct": 0,
+                "total": 1,
+                "status": "🔴 Weak (Target for Intensive Study)"
+            },
+            "Ethical and Social Considerations": {
+                "sub_topics": [
+                    {
+                        "name": "Safety vs. Decision-Making",
+                        "difficulty": "hard",
+                        "definitions": [
+                            "Passenger safety",
+                            "Pedestrian safety"
+                        ],
+                        "equations": []
+                    },
+                    {
+                        "name": "Job Displacement",
+                        "difficulty": "medium",
+                        "definitions": [
+                            "Job displacement",
+                            "Automation"
+                        ],
+                        "equations": []
+                    }
+                ],
+                "correct": 0,
+                "total": 1,
+                "status": "🔴 Weak (Target for Intensive Study)"
+            }
+        },
+        "youtube_summaries": {
+            "https://www.youtube.com/watch?v=S7vXU6OoLoY": "**الملخص التنفيذي**\nهذا الفيديو يشرح كيفية بناء الاي ايجنت في منصة ان، وهي واحدة من أقوى المميزات الموجودة في المنصة. الاي ايجنت هو نظام ذكاء اصطناعي يمكنه فهم الرسائل وتوليد الردود، ويمكنه أيضًا استخدام الأدوات الأخرى لتنفيذ المهام المطلوبة.\n\n**النقاط الرئيسية**\n1. الاي ايجنت هو نظام ذكاء اصطناعي يمكنه فهم الرسائل وتوليد الردود.\n2. يمكن استخدام الاي ايجنت في منصة ان لتنفيذ المهام المطلوبة.\n3. الاي ايجنت يتكون من عدة مكونات، بما في ذلك الشات موديل والميموري.\n4. الشات موديل هو المسؤول عن فهم الرسائل وتوليد الردود.\n5. الميموري هي المسؤولة عن تخزين السياق والتفاعلات السابقة.\n\n**التفاصيل المهمة**\nالفيديو يشرح كيفية بناء الاي ايجنت في منصة ان، بدءًا من إنشاء مشروع جديد واختيار الايجنت. ثم يشرح كيفية إضافة الشات موديل والميموري إلى الايجنت، وكيفية ضبط الإعدادات لتنفيذ المهام المطلوبة. الفيديو يظهر أيضًا كيفية اختبار الايجنت وضبطه لتنفيذ المهام بشكل صحيح.\n\n**الاستنتاج النهائي**\nالاي ايجنت هو أداة قوية يمكن استخدامها في منصة ان لتنفيذ المهام المطلوبة. يمكن بناء الاي ايجنت باستخدام الشات موديل والميموري، ويمكن ضبطه لتنفيذ المهام بشكل صحيح. في الفيديو القادم، سنشرح كيفية إضافة الأدوات الأخرى إلى الايجنت لتنفيذ المهام المطلوبة."
+        },
+        "report": "Knowledge map created successfully ✓",
+        "weak_topics": [
+            {
+                "topic": "LiDAR Technology",
+                "mastery_level": "Low",
+                "reason": "The student failed to understand the main purpose of LiDAR in self-driving cars, which is to create a 3D map of the surroundings."
+            },
+            {
+                "topic": "Challenges in Self-Driving Technology",
+                "mastery_level": "Low",
+                "reason": "The student was unable to identify cybersecurity threats as one of the challenges faced by self-driving car technology."
+            },
+            {
+                "topic": "Predicted Timeline for Mass Adoption",
+                "mastery_level": "Low",
+                "reason": "The student provided an incorrect predicted timeline for the mass adoption of self-driving cars."
+            },
+            {
+                "topic": "SAE Levels of Automation",
+                "mastery_level": "Low",
+                "reason": "The student did not understand that self-driving cars at Level 4 and Level 5 do not require human attention at all times."
+            },
+            {
+                "topic": "Ethical and Social Considerations",
+                "mastery_level": "Low",
+                "reason": "The student failed to recognize the potential social implication of self-driving cars, which is job displacement of human drivers."
+            }
+        ],
+        "advisor_recommendation": "يجب على الطالب أن يركز على فهم التقنيات الأساسية للسيارات ذاتية القيادة، مثل تقنية LiDAR، وتحدياتها، وزمن تبنيها، ومستويات التأهب، والآثار الاجتماعية. يجب على الطالب أن يراجع المادة الدراسية ويتدرب على أسئلة مماثلة لتحسين أدائه.",
+        "study_plan": [
+            "Review the main purpose of LiDAR in self-driving cars",
+            "Study the challenges faced by self-driving car technology, including cybersecurity threats",
+            "Research the predicted timeline for the mass adoption of self-driving cars",
+            "Understand the SAE levels of automation and their requirements",
+            "Examine the ethical and social considerations of self-driving cars, including job displacement"
+        ]
+    }
+}

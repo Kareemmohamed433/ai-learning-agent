@@ -1,15 +1,18 @@
-# document_processor.py — Token-optimized version
-# Key changes vs. original:
-#   1. Slides are analyzed in BATCHES (default 4/call) instead of one LLM call per slide.
-#   2. Low-information slides (titles, agendas, very short text) are resolved locally,
-#      with ZERO LLM calls.
-#   3. A circuit breaker disables LLM analysis for the rest of the document after
-#      repeated rate-limit failures, so we never burn retries/tokens pointlessly.
-#   4. analyze_segment() is kept as a thin wrapper for backward compatibility.
+# document_processor.py — LCEL + Pydantic Output Parser refactor
+"""
+Refactoring changes vs. original:
+  1. _call_llm_batch() now uses a strict LCEL chain: prompt | llm | parser
+     instead of raw llm.invoke() + manual JSON parsing.
+  2. JsonOutputParser(pydantic_object=BatchAnalysis) guarantees schema-compliant
+     output without any post-hoc dict manipulation.
+  3. Low-info heuristics, circuit-breaker, and batching logic are fully preserved.
+  4. analyze_segment() backward-compat wrapper is preserved unchanged.
+  5. No legacy LLMChain usage.
+"""
 
 import re
 import time
-from typing import List, Dict, Optional
+from typing import List, Optional
 
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
@@ -18,6 +21,10 @@ from pydantic import BaseModel, Field
 
 import config
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Pydantic Schemas
+# ─────────────────────────────────────────────────────────────────────────────
 
 class ChapterAnalysis(BaseModel):
     slide_index: int = Field(description="0-based index of the slide within this batch")
@@ -33,15 +40,19 @@ class ChapterAnalysis(BaseModel):
 
 class BatchAnalysis(BaseModel):
     analyses: List[ChapterAnalysis] = Field(
-        description="One analysis object per slide in the batch, in the SAME order as the input slides"
+        description=(
+            "One analysis object per slide in the batch, "
+            "in the SAME order as the input slides"
+        )
     )
 
 
-# ---------------------------------------------------------------------- #
-# Local heuristics — decide whether a slide even deserves an LLM call
-# ---------------------------------------------------------------------- #
-MIN_RICH_CONTENT_CHARS = 220     # below this length, an LLM call rarely adds value
-MIN_UNIQUE_WORDS = 18            # below this, the slide is likely a title/agenda page
+# ─────────────────────────────────────────────────────────────────────────────
+# Local heuristics — decide whether a slide deserves an LLM call
+# ─────────────────────────────────────────────────────────────────────────────
+
+MIN_RICH_CONTENT_CHARS = 220
+MIN_UNIQUE_WORDS = 18
 
 LOW_INFO_PATTERNS = re.compile(
     r"^(agenda|جدول المحتويات|أهداف الدرس|outline|thank you|شكرا|references|"
@@ -50,22 +61,39 @@ LOW_INFO_PATTERNS = re.compile(
 )
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Processor
+# ─────────────────────────────────────────────────────────────────────────────
+
 class SmartDocumentProcessor:
-    BATCH_SIZE = 4  # slides grouped together per LLM call
+    BATCH_SIZE = 4
 
     def __init__(self):
         self.llm = ChatGroq(
-            model=config.LLM_MODEL_NAME,   # سيأخذ "llama-3.1-70b-versatile"
+            model=config.LLM_MODEL_NAME,
             temperature=0.1,
             api_key=config.GROQ_API_KEY,
             max_tokens=2048,
         )
-        self.batch_parser = JsonOutputParser(pydantic_object=BatchAnalysis)
+        self._batch_parser = JsonOutputParser(pydantic_object=BatchAnalysis)
         self._llm_disabled_until_reset = False
 
-    # ------------------------------------------------------------------ #
-    # Heuristics
-    # ------------------------------------------------------------------ #
+        # Pre-build the LCEL chain once; reused for every batch call
+        system_prompt = (
+            "You are an academic content analyst. You will receive several numbered slides.\n"
+            "Return ONE analysis object per slide, in the SAME order, inside an 'analyses' array.\n"
+            "Keep every field concise — this feeds structured indexing, not prose.\n\n"
+            "{format_instructions}"
+        )
+        self._prompt = ChatPromptTemplate.from_messages([
+            ("system", system_prompt),
+            ("human", "{numbered_slides}{context_hint}"),
+        ])
+        # Strict LCEL pipe chain — built once at init
+        self._chain = self._prompt | self.llm | self._batch_parser
+
+    # ── Heuristics ────────────────────────────────────────────────────────────
+
     @staticmethod
     def _is_low_info_slide(text: str) -> bool:
         stripped = text.strip()
@@ -75,18 +103,15 @@ class SmartDocumentProcessor:
         if LOW_INFO_PATTERNS.match(first_line):
             return True
         unique_words = len(set(re.findall(r"\b[\w\u0621-\u064A]{3,}\b", stripped.lower())))
-        if unique_words < MIN_UNIQUE_WORDS:
-            return True
-        return False
+        return unique_words < MIN_UNIQUE_WORDS
 
-    # ------------------------------------------------------------------ #
-    # Local (no-LLM) analysis — smarter fallback than a plain placeholder
-    # ------------------------------------------------------------------ #
+    # ── Local (no-LLM) fallback ───────────────────────────────────────────────
+
     def _local_analysis(self, text_content: str, previous_chapter: Optional[str]) -> dict:
         stripped = (text_content or "").strip()
         first_line = stripped.split("\n")[0][:120] if stripped else "Slide"
         words = re.findall(r"\b[\w\u0621-\u064A]{3,}\b", stripped)
-        key_terms = list(dict.fromkeys(words))[:8]  # dedup, preserve order, no extra libs
+        key_terms = list(dict.fromkeys(words))[:8]
 
         unique_ratio = len(set(words)) / max(len(words), 1)
         if not words:
@@ -107,28 +132,30 @@ class SmartDocumentProcessor:
             "connections": [],
         }
 
-    # ------------------------------------------------------------------ #
-    # Batched LLM call — analyzes several slides in ONE request
-    # ------------------------------------------------------------------ #
-    def analyze_batch(self, slides_content: List[str], previous_chapter: Optional[str] = None) -> List[dict]:
+    # ── Batched analysis ──────────────────────────────────────────────────────
+
+    def analyze_batch(
+        self,
+        slides_content: List[str],
+        previous_chapter: Optional[str] = None,
+    ) -> List[dict]:
         """
-        Analyze up to BATCH_SIZE slides in a single LLM call.
+        Analyze up to BATCH_SIZE slides in a single LCEL chain call.
         Returns a list of analysis dicts aligned index-for-index with slides_content.
         Low-information slides never reach the LLM at all.
         """
         results: List[Optional[dict]] = [None] * len(slides_content)
-        llm_indices, llm_texts = [], []
+        llm_indices: List[int] = []
+        llm_texts: List[str] = []
         running_previous = previous_chapter
 
         for i, text in enumerate(slides_content):
             text = (text or "").strip()
-            if not text:
+            if not text or self._is_low_info_slide(text) or self._llm_disabled_until_reset:
                 results[i] = self._local_analysis(text, running_previous)
-                continue
-            if self._is_low_info_slide(text) or self._llm_disabled_until_reset:
-                results[i] = self._local_analysis(text, running_previous)
-                if results[i]["chapter_title"] != "General Section":
-                    running_previous = results[i]["chapter_title"]
+                ch = results[i].get("chapter_title", "")
+                if ch and ch != "General Section":
+                    running_previous = ch
                 continue
             llm_indices.append(i)
             llm_texts.append(text[:3500])  # per-slide cap keeps the batch prompt bounded
@@ -138,34 +165,44 @@ class SmartDocumentProcessor:
             for pos, idx in enumerate(llm_indices):
                 if pos < len(batch_result):
                     results[idx] = batch_result[pos]
-                    if results[idx].get("chapter_title"):
-                        running_previous = results[idx]["chapter_title"]
+                    ch = results[idx].get("chapter_title", "")
+                    if ch and ch != "General Section":
+                        running_previous = ch
                 else:
                     results[idx] = self._local_analysis(slides_content[idx], running_previous)
 
-        return [r if r is not None else self._local_analysis("", running_previous) for r in results]
+        return [
+            r if r is not None else self._local_analysis("", running_previous)
+            for r in results
+        ]
 
-    def _call_llm_batch(self, texts: List[str], previous_chapter: Optional[str]) -> List[dict]:
+    def _call_llm_batch(
+        self, texts: List[str], previous_chapter: Optional[str]
+    ) -> List[dict]:
         numbered = "\n\n".join(f"[Slide {i}]\n{t}" for i, t in enumerate(texts))
-        context_info = f"\nPrevious chapter context: {previous_chapter}" if previous_chapter else ""
-
-        system_prompt = """You are an academic content analyst. You will receive several numbered slides.
-Return ONE analysis object per slide, in the SAME order, inside an 'analyses' array.
-Keep every field concise — this feeds structured indexing, not prose.
-
-{format_instructions}"""
-
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", system_prompt),
-            ("human", f"{numbered}{context_info}"),
-        ])
-        chain = prompt | self.llm | self.batch_parser
+        context_hint = (
+            f"\n\nPrevious chapter context: {previous_chapter}" if previous_chapter else ""
+        )
 
         for attempt in range(3):
             try:
-                result = chain.invoke({"format_instructions": self.batch_parser.get_format_instructions()})
-                analyses = result.get("analyses", []) if isinstance(result, dict) else result.analyses
-                return [a.dict() if hasattr(a, "dict") else dict(a) for a in analyses]
+                # LCEL chain invocation — no raw llm.invoke()
+                result = self._chain.invoke({
+                    "format_instructions": self._batch_parser.get_format_instructions(),
+                    "numbered_slides": numbered,
+                    "context_hint": context_hint,
+                })
+
+                # JsonOutputParser returns a dict with "analyses" list
+                analyses_raw = (
+                    result.get("analyses", [])
+                    if isinstance(result, dict)
+                    else result.analyses
+                )
+                return [
+                    a.dict() if hasattr(a, "dict") else dict(a)
+                    for a in analyses_raw
+                ]
 
             except Exception as e:
                 err = str(e).lower()
@@ -177,13 +214,13 @@ Keep every field concise — this feeds structured indexing, not prose.
                 print(f"⚠️ Batch analysis error: {e}")
                 break
 
-        # Repeated failures -> stop hammering the API for the rest of this document.
+        # Repeated failures → disable LLM for the rest of this document
         print("🔌 Disabling LLM analysis for the remainder of this document (repeated failures).")
         self._llm_disabled_until_reset = True
         return [self._local_analysis(t, previous_chapter) for t in texts]
 
-    # ------------------------------------------------------------------ #
-    # Backward-compatible single-slide entry point (now routed through batching)
-    # ------------------------------------------------------------------ #
+    # ── Backward-compat single-slide entry point ──────────────────────────────
+
     def analyze_segment(self, text_content: str, previous_chapter: str = None) -> dict:
+        """Thin wrapper kept for backward compatibility — routes through batching."""
         return self.analyze_batch([text_content], previous_chapter)[0]

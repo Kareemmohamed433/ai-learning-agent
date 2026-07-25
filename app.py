@@ -1233,9 +1233,17 @@ with tab5:
                 """, unsafe_allow_html=True)
                 
                 # Use Streamlit button for interaction
-                if st.button(f"📋 استخدام للتلخيص #{idx+1}", key=f"rec_use_{video.get('video_id', idx)}", use_container_width=True):
-                    st.session_state["youtube_url_input"] = video.get('url', '')
-                    st.rerun()
+# ✅ الكود الجديد الصحيح:
+            def set_youtube_url(url):
+                st.session_state["youtube_url_input"] = url
+
+            # بنباصي الـ Callback والـ Arguments للـ button
+            st.button(
+                f"📋 استخدام للتلخيص #{idx+1}",
+                key=f"rec_use_{idx}",
+                on_click=set_youtube_url,
+                args=(video.get('url', ''),)
+            )
     else:
         st.info("ℹ️ لم نتمكن من جلب توصيات حالياً، يمكنك البحث باستخدام أي رابط يدوي بالأسفل.")
 
