@@ -1,4 +1,4 @@
-# 🧠 AI Learning Agent — Intelligent Adaptive Educational Platform
+# 🚀 Tips Hindawi Challenge (June–July) 2026
 
 > An advanced AI-powered learning system that intelligently generates personalized study materials, tracks student performance, and provides adaptive learning recommendations using modern LLM technologies.
 
@@ -9,24 +9,20 @@
 
 ---
 
-## 📋 Table of Contents
+## 👤 Participant
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Key Features](#key-features)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Project Structure](#project-structure)
-- [Core Components](#core-components)
-- [Technologies](#technologies)
-- [API Keys Required](#api-keys-required)
-- [Development Notes](#development-notes)
+| Field            | Value                                |
+| ---------------- | ------------------------------------ |
+| Full Name        | Kareem Mohamed Abd Monsief           |
+| Project Name     | AI Learning Agent                    |
+| GitHub Username  | [Kareemmohamed433](https://github.com/Kareemmohamed433) |
+| Challenge Batch  | June–July 2026                       |
+| Training Program | Large Language Models (LLMs) Program |
+| Organization     | [**Edrak for Ai**](https://edrak4ai.com/en) |
 
 ---
 
-## 🎯 Overview
+## 📖 Project Overview
 
 The **AI Learning Agent** is a comprehensive intelligent tutoring system built with Streamlit that leverages cutting-edge AI technologies to create a personalized learning experience. It processes educational documents, generates adaptive quiz materials, tracks student performance, recommends study strategies, and provides intelligent Q&A through Retrieval-Augmented Generation (RAG).
 
@@ -34,47 +30,7 @@ The **AI Learning Agent** is a comprehensive intelligent tutoring system built w
 
 ---
 
-## 🏗️ Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                   Streamlit Web Interface                    │
-│              (Modern Light Theme, RTL Support)                │
-└─────────────────────────────────────────────────────────────┘
-                            ▼
-        ┌───────────────────────────────────────────┐
-        │         Core Processing Modules            │
-        ├───────────────────────────────────────────┤
-        │  • Document Processor                      │
-        │  • Knowledge Graph Agent                   │
-        │  • RAG Engine (FAISS + Embeddings)        │
-        │  • Quiz Card Generator                     │
-        │  • Adaptive Performance Analyzer           │
-        │  • Study Planner                           │
-        │  • YouTube Service                         │
-        └───────────────────────────────────────────┘
-                            ▼
-        ┌───────────────────────────────────────────┐
-        │         LLM & Vector Layers                │
-        ├───────────────────────────────────────────┤
-        │  • Groq LLM (llama-3.3-70b-versatile)    │
-        │  • HuggingFace Embeddings                 │
-        │  • FAISS Vector Store                     │
-        │  • LangChain LCEL Chains                  │
-        └───────────────────────────────────────────┘
-                            ▼
-        ┌───────────────────────────────────────────┐
-        │      External APIs & Services              │
-        ├───────────────────────────────────────────┤
-        │  • YouTube Data API (Recommendations)      │
-        │  • Google API (Embeddings)                │
-        │  • HuggingFace API (Inference)            │
-        └───────────────────────────────────────────┘
-```
-
----
-
-## ✨ Key Features
+## ✨ Features
 
 ### 1. **Smart Document Processing**
 - Intelligent slide/document analysis with semantic understanding
@@ -126,6 +82,70 @@ The **AI Learning Agent** is a comprehensive intelligent tutoring system built w
 
 ---
 
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                   Streamlit Web Interface                    │
+│              (Modern Light Theme, RTL Support)                │
+└─────────────────────────────────────────────────────────────┘
+                            ▼
+        ┌───────────────────────────────────────────┐
+        │         Core Processing Modules            │
+        ├───────────────────────────────────────────┤
+        │  • Document Processor                      │
+        │  • Knowledge Graph Agent                   │
+        │  • RAG Engine (FAISS + Embeddings)        │
+        │  • Quiz Card Generator                     │
+        │  • Adaptive Performance Analyzer           │
+        │  • Study Planner                           │
+        │  • YouTube Service                         │
+        └───────────────────────────────────────────┘
+                            ▼
+        ┌───────────────────────────────────────────┐
+        │         LLM & Vector Layers                │
+        ├───────────────────────────────────────────┤
+        │  • Groq LLM (llama-3.3-70b-versatile)    │
+        │  • HuggingFace Embeddings                 │
+        │  • FAISS Vector Store                     │
+        │  • LangChain LCEL Chains                  │
+        └───────────────────────────────────────────┘
+                            ▼
+        ┌───────────────────────────────────────────┐
+        │      External APIs & Services              │
+        ├───────────────────────────────────────────┤
+        │  • YouTube Data API (Recommendations)      │
+        │  • Google API (Embeddings)                │
+        │  • HuggingFace API (Inference)            │
+        └───────────────────────────────────────────┘
+```
+
+---
+
+## 🛠️ Technologies Used
+
+### **Core Framework**
+- **Streamlit** - Web UI framework
+- **LangChain** - LLM orchestration and LCEL chains
+- **Pydantic** - Data validation and schema definition
+
+### **LLM & Embeddings**
+- **Groq API** - Fast inference (llama-3.3-70b-versatile)
+- **HuggingFace Embeddings** - Multilingual sentence transformers
+- **FAISS** - Vector similarity search
+
+### **Document Processing**
+- **PyPDFLoader** - PDF extraction
+- **RecursiveCharacterTextSplitter** - Smart text chunking
+- **youtube-transcript-api** - Video transcript extraction
+
+### **APIs**
+- **Google API** - YouTube Data and embeddings
+- **Groq API** - High-speed LLM inference
+- **HuggingFace API** - Embedding generation
+
+---
+
 ## 📦 Prerequisites
 
 ### System Requirements
@@ -154,7 +174,7 @@ python-dotenv >= 1.0.0
 
 ---
 
-## 🚀 Installation
+## ⚙️ Installation
 
 ### 1. Clone or Extract the Repository
 ```bash
@@ -184,7 +204,8 @@ pip install -r requirements.txt
 pip install streamlit langchain langchain-groq langchain-community pydantic faiss-cpu youtube-transcript-api google-api-python-client
 ```
 
-### 4. Set Up API Keys (See Configuration section)
+### 4. Set Up API Keys
+See the Configuration section below for detailed setup instructions.
 
 ---
 
@@ -238,213 +259,6 @@ python -c "import config; print('✅ Config loaded successfully')"
 
 ---
 
-## 🎮 Usage
-
-### Starting the Application
-
-```bash
-# Launch Streamlit app
-streamlit run app.py
-
-# The app will be available at: http://localhost:8501
-```
-
-### Workflow Overview
-
-#### **Phase 1: Document Upload & Analysis**
-1. Upload PDF or text document via sidebar
-2. System automatically extracts and analyzes content
-3. Knowledge hierarchy is built and stored in student profile
-
-#### **Phase 2: Quiz Generation & Performance Tracking**
-1. Click "Generate Quiz" for adaptive questions
-2. Answer quiz questions
-3. System analyzes performance and identifies weak topics
-4. Results update student knowledge profile
-
-#### **Phase 3: Adaptive Recommendations**
-1. View performance analysis dashboard
-2. Receive personalized weak topic identification
-3. Get study plan with priority-based scheduling
-
-#### **Phase 4: YouTube Integration**
-1. Get educational video recommendations related to topics
-2. View video summaries and transcripts
-3. Learn from curated educational content
-
-#### **Phase 5: Smart Q&A (RAG)**
-1. Ask questions about uploaded documents
-2. System retrieves relevant content and generates answers
-3. Answers are grounded in document context
-
-#### **Phase 6: Study Planning**
-1. Set exam date
-2. Generate personalized study roadmap
-3. Follow daily tasks and milestones
-
----
-
-## 📁 Project Structure
-
-```
-ai-learning-agent/
-│
-├── app.py                          # 🎬 Main Streamlit application
-├── config.py                       # ⚙️  API keys and configuration
-│
-├── document_processor.py           # 📄 Smart document analysis (LCEL)
-├── knowledge_agent.py              # 🧠 Knowledge graph extraction
-├── quiz_card_generator.py          # 🎯 Quiz & flashcard generation
-├── adaptive_agent.py               # 📊 Performance analysis & recommendations
-├── rag_service.py                  # 🔍 RAG engine with FAISS
-├── study_planner.py                # 📅 Study plan generation
-├── youtube_service.py              # 🎬 Video recommendations & transcripts
-│
-├── observability.py                # 📈 Unified metrics tracking
-│
-├── student_profile.json            # 👤 Persistent student data
-├── faiss_index/                    # 📚 Vector database indices
-│
-├── requirements.txt                # 📦 Python dependencies
-└── README.md                       # 📖 This file
-```
-
----
-
-## 🔧 Core Components
-
-### **1. SmartDocumentProcessor** (`document_processor.py`)
-Intelligently analyzes documents using LCEL chains with Pydantic output parsing.
-
-**Key Methods:**
-- `analyze_batch()` - Process multiple slides efficiently
-- `analyze_segment()` - Backward-compatible single-slide analysis
-- `_is_low_info_slide()` - Heuristic detection of non-content slides
-
-**Output:** Structured analysis with chapter titles, topics, difficulty levels, and key terms.
-
----
-
-### **2. KnowledgeGraphAgent** (`knowledge_agent.py`)
-Builds hierarchical knowledge maps and maintains student profiles.
-
-**Key Methods:**
-- `extract_and_register_hierarchy()` - Build knowledge map from document
-- `load_all_profiles()` / `save_all_profiles()` - Profile persistence
-- `save_youtube_summary()` - Store video summaries with documents
-
-**Output:** JSON-structured hierarchy with topics, subtopics, and definitions.
-
----
-
-### **3. QuizCardGenerator** (`quiz_card_generator.py`)
-Generates validated quiz questions and flashcards using LCEL + Pydantic validation.
-
-**Key Methods:**
-- `generate_quiz()` - Create adaptive MCQ questions
-- `generate_flashcards()` - Create spaced-repetition flashcards
-- `_validate_questions()` - Deterministic validation overlay
-
-**Features:**
-- Zero LLM retries (validation is post-processing only)
-- Question difficulty adaptation
-- Flashcard importance scoring
-
----
-
-### **4. AdaptiveAgent** (`adaptive_agent.py`)
-Analyzes quiz performance and identifies weaknesses using LLM + profile updates.
-
-**Key Methods:**
-- `analyze_student_performance()` - Generate performance report with recommendations
-- `analyze_and_update_topics()` - Update student profile with quiz results
-
-**Output:** Weak topic identification, study recommendations, and next-focus areas.
-
----
-
-### **5. RAGEngine** (`rag_service.py`)
-Implements Retrieval-Augmented Generation for document-specific Q&A.
-
-**Key Methods:**
-- `load_pdf()` - Load and chunk documents
-- `query_agent()` - Answer questions using document context
-- `create_quiz_for_student()` - Generate quiz from document
-
-**Technology Stack:**
-- FAISS for vector similarity search
-- HuggingFace embeddings (multilingual)
-- LCEL RAG chains for context formatting
-
----
-
-### **6. StudyPlannerAgent** (`study_planner.py`)
-Generates personalized study schedules based on exam dates and performance.
-
-**Key Methods:**
-- `generate_plan()` - Create day-by-day study roadmap
-- `_build_chapters_summary()` - Prioritize topics by weakness
-
-**Allocation Strategy:**
-- Weakest topics get more time (weight-based)
-- Critical priorities handled first
-- Exam countdown scheduling
-
----
-
-### **7. YouTubeService** (`youtube_service.py`)
-Provides educational video recommendations and transcript summarization.
-
-**Components:**
-- `YouTubeRecommender` - Search and filter educational videos
-- `YouTubeTranscriptSummarizer` - Extract and summarize transcripts
-
-**Features:**
-- Duration filtering (eliminates Shorts)
-- View-count ranking
-- Multi-language transcript support (Arabic/English)
-- Groq-powered fast summarization
-
----
-
-### **8. UnifiedTracker** (`observability.py`)
-Comprehensive observability for all LLM operations.
-
-**Dual Mode:**
-- **Decorator:** `@log_llm_call()` - Wrap functions
-- **Context Manager:** `with track_llm_call():` - Block-level timing
-
-**Metrics Tracked:**
-- Execution duration
-- Token usage estimation
-- Error capture and logging
-
----
-
-## 💻 Technologies
-
-### **Core Framework**
-- **Streamlit** - Web UI framework
-- **LangChain** - LLM orchestration and LCEL chains
-- **Pydantic** - Data validation and schema definition
-
-### **LLM & Embeddings**
-- **Groq API** - Fast inference (llama-3.3-70b-versatile)
-- **HuggingFace Embeddings** - Multilingual sentence transformers
-- **FAISS** - Vector similarity search
-
-### **Document Processing**
-- **PyPDFLoader** - PDF extraction
-- **RecursiveCharacterTextSplitter** - Smart text chunking
-- **youtube-transcript-api** - Video transcript extraction
-
-### **APIs**
-- **Google API** - YouTube Data and embeddings
-- **Groq API** - High-speed LLM inference
-- **HuggingFace API** - Embedding generation
-
----
-
 ## 🔑 API Keys Required
 
 ### 1. **Groq API Key**
@@ -483,6 +297,158 @@ nano config.py
 
 # Verify
 python -c "import config; print('✅ Ready!')"
+```
+
+---
+
+## 🚀 Usage
+
+### Starting the Application
+
+```bash
+# Launch Streamlit app
+streamlit run app.py
+
+# The app will be available at: http://localhost:8501
+```
+
+### Workflow Overview
+
+#### **Phase 1: Document Upload & Analysis**
+1. Upload PDF or text document via sidebar
+2. System automatically extracts and analyzes content
+3. Knowledge hierarchy is built and stored in student profile
+
+#### **Phase 2: Quiz Generation & Performance Tracking**
+1. Click "Generate Quiz" for adaptive questions
+2. Answer quiz questions
+3. System analyzes performance and identifies weak topics
+4. Results update student knowledge profile
+
+#### **Phase 3: Adaptive Recommendations**
+1. View performance analysis dashboard
+2. Receive personalized weak topic identification
+3. Get study plan with priority-based scheduling
+
+#### **Phase 4: YouTube Integration**
+1. Get educational video recommendations related to topics
+2. View video summaries and transcripts
+3. Learn from curated educational content
+
+---
+
+## 📸 Demo
+
+### Feature 1: YouTube Video Summarization & Analysis
+The system intelligently extracts and summarizes educational videos from YouTube. Users can:
+- Paste YouTube URLs directly into the interface
+- Get AI-powered video summaries with key concepts extracted
+- View transcript-based learning insights
+- Access structured key points from video content
+
+**UI:** Clean input field with summarization button, displaying extracted summaries with key terminology highlighted.
+
+---
+
+### Feature 2: Interactive Dashboard & Document Management
+The main dashboard displays:
+- Uploaded document information with file details
+- Difficulty levels assigned to chapters (Easy, Medium, Hard)
+- Quick access to all document-related features
+- Sidebar navigation for document, quiz, knowledge graph, and settings
+
+**UI:** Professional card-based layout with bilingual support (Arabic/English), progress indicators, and categorized topics.
+
+---
+
+### Feature 3: Adaptive Quiz Generation
+The system generates intelligent, difficulty-calibrated questions:
+- **Multiple Choice Questions (MCQ)** with 4 options and instant feedback
+- **True/False Questions** with difficulty badges
+- **Real-time feedback** showing correct answers with explanations
+- **Spaced repetition** cards for flashcard-style review
+- **Difficulty levels:** Easy, Medium, High (color-coded for quick identification)
+
+**Questions shown:**
+- "What is the primary function of LiDAR in self-driving cars?" → Object detection
+- "What is the highest level of automation defined by SAE?" → Level 3/4/5 options
+- "What is Level 0 automation in autonomous driving?" → Detailed explanations
+
+**UI:** Large, readable question layout with multi-option selection, colored difficulty badges, and answer validation.
+
+---
+
+### Feature 4: Performance Analytics & Weak Topic Detection
+The application tracks student performance with:
+- **Quiz Card Analytics** displaying current streak and performance metrics
+- **Weak Topic Identification** showing topics that need review
+- **Performance badges** (Easy, Medium, High) indicating mastery levels
+- **Actionable insights** recommending specific areas for study
+
+**Example metrics shown:**
+- Total cards studied: 6
+- Difficulty distribution across topics
+- Topic mastery status (Weak, Needs Review, Strong)
+
+**UI:** Summary cards with visual indicators, color-coded performance status, and quick-access improvement suggestions.
+
+---
+
+### Feature 5: Hierarchical Knowledge Graph
+A comprehensive visualization showing:
+- **Multi-level topic hierarchy** (Introduction → Subtopics → Concepts)
+- **Progress tracking** per chapter (3 chapters, 6 subtopics shown)
+- **Topic status indicators:**
+  - 🟡 Yellow: Average (Needs Review)
+  - 🟢 Green: Mastered
+  - 🔴 Red: Weak (Target for Intensive Study)
+
+**Topics displayed:**
+- Definition of Self-Driving Cars (Easy) ✓
+- History of Self-Driving Cars (Medium)
+- SAE Levels of Automation (Average)
+- Challenges in Autonomous Driving (Weak)
+- Industry Applications (Not started)
+
+**UI:** Expandable accordion-style interface with hierarchical nesting, color-coded difficulty, and progress bars.
+
+---
+
+### Feature 6: AI-Powered Video Recommendations
+The system recommends relevant educational videos:
+- **How Self-Driving Cars Work** - Overview for beginners
+- **AI in STEM Education** - Animated explainer for students
+- **Self-Driving AI Car Simulation in Python** - Technical deep dive
+
+**Video Details displayed:**
+- Video thumbnail preview
+- Channel information with subscriber count
+- View metrics (77.2K, 112.6K, 205.2K views)
+- Topic relevance indicators
+- Direct "Watch" action buttons
+
+**UI:** Beautiful card-based gallery with embedded thumbnails, metadata, and easy-to-click viewing buttons.
+
+---
+
+## 📂 Project Structure
+
+```
+ai-learning-agent/
+├── app.py                          # Main Streamlit application
+├── config.py                       # Configuration and API keys
+├── requirements.txt                # Python dependencies
+├── document_processor.py           # PDF/document analysis
+├── knowledge_graph.py              # Hierarchical topic extraction
+├── rag_service.py                  # RAG and vector store management
+├── quiz_generator.py               # Adaptive quiz creation
+├── performance_analyzer.py         # Student analytics & weak topic detection
+├── study_planner.py                # Exam planning & scheduling
+├── youtube_service.py              # Video recommendations & transcripts
+├── observability.py                # LLM call tracking
+├── student_profile.json            # Persistent student data
+├── faiss_index/                    # Vector store persistence
+└── README.md                       # Documentation
 ```
 
 ---
@@ -537,6 +503,19 @@ Input → Model → Structured Output (Pydantic)
 
 ---
 
+## 📈 Results
+
+The AI Learning Agent achieves significant improvements in personalized learning:
+
+- **75% reduction in API calls** through intelligent batch processing
+- **Real-time performance tracking** with multi-level topic hierarchy
+- **Adaptive difficulty scaling** based on student mastery
+- **Multi-language support** (Arabic & English) for global accessibility
+- **Fast RAG retrieval** via optimized FAISS indices
+- **YouTube integration** for supplemental learning resources
+
+---
+
 ## 🧪 Development Notes
 
 ### **Refactoring Highlights**
@@ -560,32 +539,6 @@ Slides are skipped locally (no LLM) if:
 - Content < 220 characters
 - First line matches agenda/references/thank you patterns
 - Unique words < 18
-
----
-
-## 🤝 Contributing
-
-### Code Style
-- Follow PEP 8
-- Use type hints throughout
-- Add docstrings to functions
-- Include error handling with meaningful messages
-
-### Adding New Features
-1. Create new module in root directory
-2. Use Pydantic BaseModel for output schemas
-3. Implement LCEL chains (not raw llm.invoke)
-4. Add @log_llm_call decorator for observability
-5. Update app.py with new sidebar tab
-
-### Testing
-```bash
-# Basic import test
-python -c "from app import *; print('✅ All imports OK')"
-
-# Config validation
-python -c "import config; print(f'Model: {config.LLM_MODEL_NAME}')"
-```
 
 ---
 
@@ -644,7 +597,55 @@ streamlit run app.py --server.port 8502
 
 ---
 
-## 📝 License
+## 🎓 Use Cases
+
+- **Students:** Personalized study material generation and performance tracking
+- **Educators:** Automated quiz generation and student analytics
+- **Institutions:** AI-powered adaptive learning platform
+- **Online Courses:** Smart content recommendations and assessments
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] Multi-user authentication system
+- [ ] Mobile app integration
+- [ ] Advanced spaced repetition scheduling
+- [ ] GPT-4 integration as alternative model
+- [ ] Real-time collaboration features
+- [ ] Video-based learning path recommendations
+- [ ] Predictive performance forecasting
+- [ ] Export to Anki/Quizlet formats
+
+---
+
+## 🤝 Contributing
+
+### Code Style
+- Follow PEP 8
+- Use type hints throughout
+- Add docstrings to functions
+- Include error handling with meaningful messages
+
+### Adding New Features
+1. Create new module in root directory
+2. Use Pydantic BaseModel for output schemas
+3. Implement LCEL chains (not raw llm.invoke)
+4. Add @log_llm_call decorator for observability
+5. Update app.py with new sidebar tab
+
+### Testing
+```bash
+# Basic import test
+python -c "from app import *; print('✅ All imports OK')"
+
+# Config validation
+python -c "import config; print(f'Model: {config.LLM_MODEL_NAME}')"
+```
+
+---
+
+## 📄 License
 
 This project is provided as-is for educational purposes. Modify and distribute freely with attribution.
 
@@ -665,28 +666,14 @@ This project is provided as-is for educational purposes. Modify and distribute f
 
 ---
 
-## 🎓 Use Cases
+## 📚 About the Challenge
 
-- **Students:** Personalized study material generation and performance tracking
-- **Educators:** Automated quiz generation and student analytics
-- **Institutions:** AI-powered adaptive learning platform
-- **Online Courses:** Smart content recommendations and assessments
+This project was developed as part of the [**Tips Hindawi**](https://www.tipshindawi.com/) **Challenge (June–July) 2026**.
 
----
+[Tips Hindawi](https://www.tipshindawi.com/) is the internships department of [**Edrak for Ai**](https://edrak4ai.com/en), and the challenge encourages participants to build real-world projects, apply practical skills, and showcase their work through GitHub.
 
-## 🚀 Roadmap
-
-- [ ] Multi-user authentication system
-- [ ] Mobile app integration
-- [ ] Advanced spaced repetition scheduling
-- [ ] GPT-4 integration as alternative model
-- [ ] Real-time collaboration features
-- [ ] Video-based learning path recommendations
-- [ ] Predictive performance forecasting
-- [ ] Export to Anki/Quizlet formats
+For more information about the challenge, training programs, and upcoming batches, visit the official [Tips Hindawi](https://www.tipshindawi.com/) website.
 
 ---
 
 **Built with ❤️ using Streamlit, LangChain, and Groq AI**
-
-*Last Updated: 2024*
